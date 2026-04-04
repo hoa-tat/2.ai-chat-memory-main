@@ -1,5 +1,6 @@
 package com.javatechie.rag;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.tika.TikaDocumentReader;
 import org.springframework.ai.transformer.splitter.TextSplitter;
@@ -31,7 +32,10 @@ public class RAGPdfDataLoader {
         TikaDocumentReader documentReader = new TikaDocumentReader(pdfResource);
         List<Document> documents = documentReader.get();
 
-        TextSplitter textSplitter = TokenTextSplitter.builder().withChunkSize(50).withMaxNumChunks(500).build();
+        TextSplitter textSplitter = TokenTextSplitter.builder()
+                .withChunkSize(50)
+                .withMaxNumChunks(500)
+                .build();
 
         List<Document> sampleData = textSplitter.split(documents);
         vectorStore.add(sampleData);

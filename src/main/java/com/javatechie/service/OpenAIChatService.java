@@ -8,7 +8,7 @@ import static org.springframework.ai.chat.memory.ChatMemory.CONVERSATION_ID;
 @Service
 public class OpenAIChatService {
 
-    private final ChatClient chatClient;
+    /*private final ChatClient chatClient;
 
     public OpenAIChatService(ChatClient chatClient) {
         this.chatClient = chatClient;
@@ -23,7 +23,7 @@ public class OpenAIChatService {
                 )
                 .call()
                 .content();
-    }
+    }*/
 
     //Ankit -> List<Message>
     //Rahul -> List<Message>

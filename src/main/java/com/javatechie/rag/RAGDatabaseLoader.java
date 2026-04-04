@@ -21,7 +21,7 @@ public class RAGDatabaseLoader {
         this.questionAnswerRepository = faqRepository;
     }
 
-    @PostConstruct
+    //@PostConstruct
     public void loadDataFromDatabase() {
 
         List<QuestionAnswer> questionAnswers = questionAnswerRepository.findAll();

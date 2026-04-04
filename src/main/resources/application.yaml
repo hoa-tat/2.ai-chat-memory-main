@@ -1,11 +1,23 @@
 spring:
   application:
     name: spring-openai-demo
+  main:
+    web-application-type: none
+    banner-mode: off
   datasource:
     url: jdbc:mysql://localhost:3306/hoatat
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+#    show-sql: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
   ai:
    openai:
      api-key: ${OPENAI_API_KEY}
@@ -16,26 +28,34 @@ spring:
              initialize-schema: ALWAYS
        options:
          model: gpt-5.2
-   vectorstore:
-     qdrant:
-       initialize-schema: true
-       host: localhost
-       port: 6334
-       collection-name: hoatat
+   mcp:
+     server:
+       enabled: true
+       name: ai-support-mcp
+       type: sync
+       stdio: true
+#   vectorstore:
+#     qdrant:
+#       initialize-schema: true
+#       host: localhost
+#       port: 6334
+#       collection-name: hoatat
 
   docker:
     compose:
       stop:
         command: down
-
 logging:
   level:
-    org:
-      springframework:
-        ai:
-          chat:
-            client:
-              advisor: DEBUG
+    root: error
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        ai:
+#          chat:
+#            client:
+#              advisor: DEBUG
 
 server:
   port: 9292
